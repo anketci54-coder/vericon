@@ -595,3 +595,10 @@ Karar: BOUND+BOUND farklı id → `REVIEW_PROFILE_CONFLICT`. BOUND+AMBIG → `RE
 ## HANDOFF'tan taşındı (2026-11-25, 7.1)
 - **7.1 İngilizce arayüz:** kodlar `cffd065` (a), `56b3c1e` (b), `ad63780` (c), `4e0c5bd` (d). GitHub=yerel `4e0c5bd` (ls-remote 2026-11-24). Yalnız statik dağıtım, cmp OK, nginx ve servis dokunulmadı; yedekler `/var/www/vericon-app/*.bak-20261124-*`.
 - Canlı kanıt (B, kullanıcı, 2026-11-24): tablo İngilizce; conflict_count 3; unmatched 7/7; kusurlu belge 1 (ID 66); oturum ekranı "Verified ✓", "Enabled · Pilot", doğru yeşil kutu; giriş ekranı ve kod sonrası düğme İngilizce; konsolda yalnız favicon 404. Bundle yaması bağımsız doğrulandı (38 değişiklik, kalan Türkçe 0).
+
+## HANDOFF'tan taşındı (2026-11-29, 7.2 kapanış)
+- **7.2-0** `eab8a1f`: `tenant-isolation-check.js` script etiketi `index.html`'den kalktı; "Disconnect QuickBooks" gizli (düğme Intuit'te refresh token iptal eder, `qbo_oauth.py:295-313`).
+- **7.2-0b** `2f6f7a3`: `/shopify/ownership/*` yalnız pilot mağaza (`STORE`); yeni mağaza `/tenant/shopify/ownership/*`. B canlı: "This store is already verified.", konsol temiz. Bundle bayt bayt doğrulandı.
+- **7.2-a** `c5b66a5`: `docs/pilot-onboarding.md` (operatör adımları + müşteriye İngilizce blok).
+- A=`hudys3-p0` realm `9341458613758425`, B=`vericon-tenant-b-test` realm `9341458641399133` (TRY); ikisi `financial_access_enabled=true` (AGENTS 6b).
+- Eski BİTMEDİ: bayrak `false` dalı canlıda ölçülmedi (7.3); `/favicon.ico` 404; Adım 6 kabul ölçütleri yazılmadı; M4 bilerek ölçülmedi.
