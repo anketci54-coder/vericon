@@ -22,10 +22,11 @@ Aşama kapanışında ilgili fikirler için karar: yap / ertele / çöpe at.
 - [x] 2026-11-20 | docnumber/marker profil çelişkisi: KAPANDI, `receipts_conflicts` `9c308a0`, canlı kabul 2026-11-20 | Adım 6
 - [ ] 2026-11-20 | M4 (geçersiz marker `abc`, unbound+1 ve iki profilde BLOCKED_UNBOUND_DOCUMENTS) canlıda ölçülmedi; taban ölçümü bozar | Adım 6A-2b
 - [ ] 2026-11-23 | `receipts_unmatched.unbound` listesi 50'de sessizce kesiliyor, truncated bayrağı yok | Adım 6
-- [ ] 2026-11-23 | tenant-isolation-check.js hâlâ A/B realm ID'lerini taşıyor ve Nginx'ten servis ediliyor; iptal işleyicisini ayrı dosyaya taşı, eski dosyayı ve nginx location'ı kaldır (nginx reload ayrı onay) | Adım 7.1
+- [x] 2026-11-23 | ÇÖZÜLDÜ `6bcb085` (2026-11-29) | tenant-isolation-check.js hâlâ A/B realm ID'lerini taşıyor ve Nginx'ten servis ediliyor; iptal işleyicisini ayrı dosyaya taşı, eski dosyayı ve nginx location'ı kaldır (nginx reload ayrı onay) | Adım 7.1
 - [x] 2026-11-23 | ÇÖZÜLDÜ `4e0c5bd` (2026-11-24) | "Musteri veri erisimi: Kapali · Pilot" (index.html:76, :96, app.bundle.js /auth/me tenant_authorized=false mesajlari) bayragi true olan B'de yanlis; access-check financial_access_enabled donduruyor; cozum: notr metin veya bayraga gore guncelleme | Adim 7.1
 - [ ] 2026-11-24 | receipts bölüm başlığı 'Status: OK / Receipts were matched to orders' yanıltıcı, 8 siparişin 4'ünde belge yok | Adım 7
 - [x] 2026-11-25 | ÇÖZÜLDÜ `8587756` (2026-11-26) | Ownership mesajı ('This store is already verified.') stilsiz düz yazı çıkıyor; tenant-shopify-code alanına sınıf ver | Adım 7
 - [x] 2026-11-25 | ÇÖZÜLDÜ `8587756` (2026-11-26) | Pilot mağaza (A) tenant ownership düğmesine basarsa backend 409 döner ve ekranda yanıltıcı 'not authorized' mesajı çıkar | Adım 7
-- [ ] 2026-11-25 | tenant-isolation-check.js: script etiketi 7.2-0 ile index.html'den kalktı, dosya ve nginx location duruyor; dosyayı sil, location'ı kaldır (nginx reload ayrı onay) | Adım 7
+- [x] 2026-11-25 | ÇÖZÜLDÜ `6bcb085` (2026-11-29) | tenant-isolation-check.js: script etiketi 7.2-0 ile index.html'den kalktı, dosya ve nginx location duruyor; dosyayı sil, location'ı kaldır (nginx reload ayrı onay) | Adım 7
 - [ ] 2026-11-29 | docnumber bölümünde eşleşmiş ama para birimi bilinmeyen belge (REVIEW_CURRENCY_OR_TOTAL_UNKNOWN) varken başlık "No receipts matched yet" diyor; sayım document_record_found===true ile | Adım 7
+- [ ] 2026-11-29 | Karar bekliyor: graphify skill'i (~/.claude/skills/graphify) ve graphify-out/ (26-11, .gitignore'da, graf'ta private/.env kaynağı yok) kalsın mı kaldırılsın mı | Adım 7

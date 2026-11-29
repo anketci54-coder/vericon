@@ -4,24 +4,24 @@ Güncelleme: 2026-11-29
 Son bilinen SHA: `git log -1` (bu dosyayı içeren commit)
 
 ## Şu an tek açık iş
-**ARAYÜZ/TEMİZLİK:** `tenant-isolation-check.js` dosyası + nginx location kaldırma (nginx reload ayrı onay) ve 7.6 destek e-postası (adres kullanıcıdan). Başlamadı.
+**7.6 destek e-postası:** `support@vericon.site` arayüzde görünür olacak (kod görevi). Başlamadı.
+- Adres kullanıcıdan alındı; posta kutusunun gerçekten e-posta alıp almadığı BLOKE (kullanıcı teyit eder).
 - İlk pilot 7 gün, elle kapatma (`financial_access_enabled=false`); admin paneli ve ödeme kapsam dışı.
 
 ## BİTTİ
-- **7.2 kabulü** (2026-11-29): yeni test tenant C ile `docs/pilot-onboarding.md` baştan sona uygulandı. C: user_id `e6652e56-6f97-420f-a56d-951fb5b2229e`, mağaza `vericon-tenant-c-test.myshopify.com` (USD, #1001 $100, #1002 $50), QBO sandbox US realm `9341458781519827`.
-  Kanıt: Supabase satırı → Shopify kimlik dosyası (`private/shopify_tenants`, 0600) → sahiplik (metafield `vericon.owner_proof`) `ownership_verified=true` → QBO yetkilendirme → bayrak true → "Run financial audit" çalıştı (2 sipariş, adapter READY) → bayrak `false`. Son durum: C `ownership_verified=true`, `financial_access_enabled=false`.
-- **AGENTS §6c** kullanıldı ve kapandı (yalnız C, bayrak false).
-- **7.1 sonrası arayüz düzeltmesi** `8587756` (origin=VPS), yedek `/root/backup-web/*.20261126-172544`. Canlı ölçüm: C "already verified" stilli; A tenant ownership düğmesi 409: "This store uses pilot verification and cannot be verified here."; A denetiminde receipts başlığı "No receipts matched yet…".
+- **7.1 temizliği** (2026-11-29, `6bcb085`, origin=VPS): `tenant-isolation-check.js` repodan ve canlıdan silindi, nginx location kaldırıldı. Canlı conf deploy conf ile `cmp` aynı, `nginx -t` ok, reload yapıldı. `/tenant-isolation-check.js` 404; `/`, `/finance-audit.js`, `/app.bundle.js` 200. Yedekler `/root/backup-web/*.20261129-194647`.
+- **7.2 kabulü** (2026-11-29): test tenant C ile `docs/pilot-onboarding.md` baştan sona uygulandı; C son durum `ownership_verified=true`, `financial_access_enabled=false`. AGENTS §6c kapandı. Ayrıntı `docs/history.md`.
+- **7.1 sonrası arayüz düzeltmesi** `8587756`.
 - A=`hudys3-p0`, B=`vericon-tenant-b-test`: ikisi `financial_access_enabled=true` (AGENTS 6b; geri alma: bayrak `false`).
-- 7.1, 7.2-0/0b/a ayrıntısı `docs/history.md`.
+- graphify skill kurulu, `graphify-out/` `.gitignore`'da, `private/.env` kaynağı grafta yok; AGENTS/CLAUDE.md değişmedi. Kalsın/kaldırılsın kararı IDEAS'te.
 
 ## BİTMEDİ
-- `tenant-isolation-check.js` dosyası ve nginx location duruyor, A/B realm ID'leri erişilebilir (kaldırmak nginx reload onayı ister); `/favicon.ico` 404.
-- Bayrak `false` dalı (bundle metni) canlıda ölçülmedi; 7.3'te.
-- Yeni bulgu (IDEAS): docnumber bölümünde `REVIEW_CURRENCY_OR_TOTAL_UNKNOWN` belge varken başlık "No receipts matched yet" diyor (sayım `document_record_found===true`).
+- Bayrak `false` dalı (bundle metni) canlıda ölçülmedi; 7.3'te. `/favicon.ico` 404.
+- IDEAS: docnumber bölümünde `REVIEW_CURRENCY_OR_TOTAL_UNKNOWN` belge varken başlık "No receipts matched yet" diyor.
 - Adım 6 kabul ölçütleri yazılmadı. M4 bilerek ölçülmedi.
 
 ## BLOKE
+- `support@vericon.site` posta kutusu alıyor mu: kullanıcı teyidi.
 - Gerçek müşteri QBO: Intuit üretim anahtarları (7.7). Receipt ödeme alanı beyaz listesi yok.
 - 7.4 token iptali ve müşteri bağlantı kesme yolu (AGENTS §6 ayrı onay); `app.bundle.js` kaynağı repoda yok.
 - Eski CLI `invalid_grant` doğrulanmadı. Dış kapılar: 2.5, 2.6–2.7, 2.8, 4.3.
