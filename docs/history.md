@@ -636,3 +636,13 @@ Son bilinen SHA: `git log -1` (bu dosyayı içeren commit)
 - Eski CLI OAuth kurtarma, OAuth URL üretme; yeni test yığını, refactor, yeni doküman; Profit/Intelligence
 
 Fikir kutusu: `IDEAS.md`. Eski içerik: `docs/history.md`.
+
+
+## HANDOFF arşivi (2026-12-01)
+## BİTTİ
+- **7.1 temizliği** (2026-11-29, `6bcb085`, origin=VPS): `tenant-isolation-check.js` repodan ve canlıdan silindi, nginx location kaldırıldı. Canlı conf deploy conf ile `cmp` aynı, `nginx -t` ok, reload yapıldı. `/tenant-isolation-check.js` 404; `/`, `/finance-audit.js`, `/app.bundle.js` 200. Yedekler `/root/backup-web/*.20261129-194647`.
+- **7.2 kabulü** (2026-11-29): test tenant C ile `docs/pilot-onboarding.md` baştan sona uygulandı; C son durum `ownership_verified=true`, `financial_access_enabled=false`. AGENTS §6c kapandı. Ayrıntı `docs/history.md`.
+- **7.1 sonrası arayüz düzeltmesi** `8587756`.
+- A=`hudys3-p0`, B=`vericon-tenant-b-test`: ikisi `financial_access_enabled=true` (AGENTS 6b; geri alma: bayrak `false`).
+- graphify skill kurulu, `graphify-out/` `.gitignore`'da, `private/.env` kaynağı grafta yok; AGENTS/CLAUDE.md değişmedi. Kalsın/kaldırılsın kararı IDEAS'te.
+
