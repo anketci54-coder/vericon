@@ -646,3 +646,6 @@ Fikir kutusu: `IDEAS.md`. Eski içerik: `docs/history.md`.
 - A=`hudys3-p0`, B=`vericon-tenant-b-test`: ikisi `financial_access_enabled=true` (AGENTS 6b; geri alma: bayrak `false`).
 - graphify skill kurulu, `graphify-out/` `.gitignore`'da, `private/.env` kaynağı grafta yok; AGENTS/CLAUDE.md değişmedi. Kalsın/kaldırılsın kararı IDEAS'te.
 
+
+## 2026-12-01 HANDOFF devri (7.6)
+- **7.6 destek e-postası** (kod `e695bef`, dağıtım 2026-12-01, yedek `/root/backup-web/*.20261201-132653`): masaüstü ve 400px mobilde footer'da `support@vericon.site` görünür, mailto doğru. Posta ImprovMX ile kuruldu (Forward Email `.site`'ı ücretsiz kabul etmedi); teslim kullanıcıyla doğrulandı.
