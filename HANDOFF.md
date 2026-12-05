@@ -3,28 +3,22 @@
 Güncelleme: 2026-12-05
 Son bilinen SHA: `git log -1` (bu dosyayı içeren commit)
 
-## Şu an tek açık iş
-7.4: bağlantı kesme düğmesi. `/tenant/quickbooks/disconnect` backend'de var; düğme `web/index.html:89`'da hidden ve bağlı değil. `finance-audit.js` üzerinden bağlama dene, minify bundle'a dokunma. Başlamadı.
+## RAFTA, nerede kaldık (proje rafa kaldırıldı 2026-12-05)
+1. **Durum:** kod main'de `c4beb36`; canlı son dağıtım `d028852` (2026-12-05 11:11 EET). 7.4 (QBO bağlantı kesme düğmesi) kodu main'de ama DAĞITILMADI ve DENENMEDİ; canlıda düğme yok.
+2. **Dönünce ilk adım:** `/dagit c4beb36` (yalnız `web/finance-audit.js`, nginx yok), sonra C hesabında deneme (C'nin QBO yetkisi iptal olur, yeniden yetkilendir). A ve B'ye DOKUNMA (AGENTS §8).
+3. **Sonra:** Intuit üretim anahtarı başvurusu (Compliance sekmesi; URL'ler: https://app.vericon.site/privacy.html ve /terms.html; host app.vericon.site; disconnect: `/tenant/quickbooks/disconnect`). Avukat onayı (gizlilik/şartlar DRAFT; governing law ve satıcı kimliği eksik). Gerçek müşteri bulma. 4.3 Shopify dağıtım kararı.
+4. **Ödeme/pazarlama (kararsız):** İş Bankası KKTC şubesi, TR IBAN, USD/EUR/TRY hesabı var. Ödeme sağlayıcısı SEÇİLMEDİ (Paddle/Polar/Dodo ülke listeleri kontrol edilecek; Lemon Squeezy yeni üye almıyor). KKTC serbest liman vergi iddiaları DOĞRULANMADI; mali müşavire sor: (a) serbest liman bilişim şirketi yurt dışına yazılım aboneliği satışında hangi vergilerden muaf, (b) kâr Türkiye'ye aktarılınca ne vergilenir. İş Bankası çağrı merkezine sor: KKTC şubesine yurt dışından USD SWIFT ödemesi gelir mi, limit/belge var mı.
+5. **Maliyet ve riskler:** netcup RS 1000 G12 Nürnberg 14,87 €/ay (sonraki hesap özeti 29.12.2026); vericon.site Natro bitiş 9 Kasım 2027; sunucuda 8787-8789 çalışıyor, kapatılmadı; A ve B `financial_access_enabled=true` (AGENTS 6b), C false. Supabase boşta kalınca duraklar mı: DOĞRULANMADI, dönünce kontrol et.
+6. **Küçük işler:** `IDEAS.md` (mobil link span'ı, kullanılmayan Shopify kapsamları, kart tutarsızlığı, graphify kalsın/kalmasın). VPS'te `.gitignore` değişikliği ve `d10.txt` commit dışı.
 
 ## BİTTİ
-- **7.5 BİTTİ** (kod `d028852`, dağıtım 2026-12-05 11:11 +0200): nginx `/privacy.html` ve `/terms.html`, footer bağlantıları, privacy §10 Hosting. Kanıt: curl 7 yol 200, `ss` yalnız 8787-8789. Yedekler: `/root/backup-nginx/vericon-app.conf.20261205-111129`, `/root/backup-nginx/index.html.<tarih-saat>`. Canlı ölçüm: privacy masaüstü okunaklı, ana sayfa footer'ı mobil+masaüstü doğru, yatay kaydırma yok. Metin DRAFT, avukat onayı bekliyor (governing law, satıcı kimliği eksik).
-- **7.3 ölçüm** (kod yok, 2026-12-02): C hesabı (`financial_access_enabled=false`) ile app.vericon.site'da denetim "AUDIT NOT COMPLETED: Access denied" gösterdi, veri gelmedi; oturum kartı "Financial access is off". Kart tutarsızlığı ve metin sadeliği IDEAS'e yazıldı, düzeltilmedi.
-- 7.6 destek e-postası (`e695bef`), 7.1 temizliği (`6bcb085`), 7.2 kabulü (C) kapandı. Ayrıntı `docs/history.md`.
-- A=`hudys3-p0`, B=`vericon-tenant-b-test`: ikisi `financial_access_enabled=true` (AGENTS 6b; geri alma: bayrak `false`).
-- graphify skill kurulu. `.gitignore` yerel değişikliği (`graphify-out/`) ve `d10.txt` commit dışı, kalsın; kalsın/kaldırılsın kararı IDEAS'te.
+- 7.5 (`d028852`, dağıtım 2026-12-05): privacy/terms yayında, curl 7 yol 200. Metin DRAFT.
+- 7.4 kod `c4beb36` main'de (dağıtılmadı, denenmedi: BİTMEDİ).
+- 7.6 `e695bef`, 7.1 `6bcb085`, 7.2 (C) kapandı. Ayrıntı `docs/history.md`.
 
-## BİTMEDİ
-- `/favicon.ico` 404.
-- IDEAS: oturum kartı çelişkisi, denetim hata metni, docnumber başlığı.
-- Adım 6 kabul ölçütleri yazılmadı. M4 bilerek ölçülmedi.
-
-## BLOKE
-- Gerçek müşteri QBO: Intuit üretim anahtarları (7.7). Receipt ödeme alanı beyaz listesi yok.
-- 7.4 bağlantı kesme yolu (AGENTS §6 ayrı onay); `app.bundle.js` kaynağı repoda yok.
-- 7.5 avukat onayı (governing law, satıcı kimliği).
-- Eski CLI `invalid_grant` doğrulanmadı. Dış kapılar: 2.5, 2.6–2.8, 4.3.
+## BİTMEDİ / BLOKE
+- 7.4 dağıtım + C denemesi. `/favicon.ico` 404. Adım 6 kabul ölçütleri yazılmadı.
+- BLOKE: Intuit üretim anahtarları (7.7); avukat onayı; `app.bundle.js` kaynağı repoda yok; eski CLI `invalid_grant`; dış kapılar 2.5, 2.6–2.8, 4.3.
 
 ## Yapılmayacaklar
 - Eski CLI OAuth kurtarma, OAuth URL üretme; yeni test yığını, refactor, yeni doküman; Profit/Intelligence
-
-Fikir kutusu: `IDEAS.md`. Eski içerik: `docs/history.md`.
