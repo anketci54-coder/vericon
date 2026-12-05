@@ -32,3 +32,5 @@ Aşama kapanışında ilgili fikirler için karar: yap / ertele / çöpe at.
 - [ ] 2026-11-29 | Karar bekliyor: graphify skill'i (~/.claude/skills/graphify) ve graphify-out/ (26-11, .gitignore'da, graf'ta private/.env kaynağı yok) kalsın mı kaldırılsın mı | Adım 7
 - [ ] 2026-12-04 | 2026-12-02, aşama 7.3: Oturum kartında bayrak false iken "Customer data access: Enabled · Pilot" ile "Financial access is off" aynı anda görünüyor; ilk satır kafa karıştırıcı. Not: app.bundle.js kaynağı repoda yok, düzeltme riskli. | 7.3, Adım 7
 - [ ] 2026-12-04 | 2026-12-02, aşama 7.3: Bayrak false iken denetim sonucu yalnızca "AUDIT NOT COMPLETED: Access denied"; neden yazmıyor. Arayüz access-check yanıtına bakıp denetim isteğini hiç atmıyor gibi, 403 bu oturumda görülmedi (3A'da ölçüldü). | 7.3, Adım 7
+- [ ] 2026-12-05 | privacy.html ve terms.html mobilde "Privacy Policy · Terms" span'ı gizleniyor (sondan ikinci kuralı) | 7.5, Adım 7
+- [ ] 2026-12-05 | Tenant yolu read_products/read_inventory/read_locations kapsamlarını zorunlu tutuyor ama kullanmıyor: kapsam azaltma adayı (artırma yok) | Adım 7
