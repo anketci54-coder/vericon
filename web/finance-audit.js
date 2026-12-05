@@ -320,3 +320,83 @@
     finally { button.disabled = false; }
   });
 })();
+
+// QuickBooks disconnect: separate scope so it does not depend on the audit elements.
+(() => {
+  const button = document.getElementById('qbo-disconnect');
+  const result = document.getElementById('qbo-disconnect-result');
+  if (!button || !result) return;
+
+  const TEXT = {
+    label: 'Disconnect QuickBooks',
+    confirm: 'Click again to disconnect',
+    warning: 'This revokes VERICON\'s access to your QuickBooks data. Click the button again within 5 seconds to confirm.',
+    done: 'QuickBooks disconnected. VERICON no longer has access to your QuickBooks data.',
+    sessionRequired: 'Session required',
+    accessDenied: 'Access denied',
+    notConfirmed: 'Disconnect not confirmed. Try again, or contact support@vericon.site.'
+  };
+  const CONFIRM_MS = 5000;
+  const GUARD_MS = 800;
+
+  const sessionToken = () => {
+    const keys = Object.keys(localStorage).filter(k => /^sb-[a-z0-9]+-auth-token$/.test(k));
+    if (keys.length !== 1) return null;
+    try { return JSON.parse(localStorage.getItem(keys[0]))?.access_token || null; } catch (e) { return null; }
+  };
+  const show = (value) => { result.textContent = value; result.hidden = false; };
+
+  let armed = false;
+  let armedAt = 0;
+  let timer = null;
+  const disarm = () => {
+    armed = false;
+    clearTimeout(timer);
+    timer = null;
+    button.textContent = TEXT.label;
+  };
+
+  button.addEventListener('click', async () => {
+    if (!armed) {
+      armed = true;
+      armedAt = Date.now();
+      button.textContent = TEXT.confirm;
+      show(TEXT.warning);
+      timer = setTimeout(() => { disarm(); result.hidden = true; result.textContent = ''; }, CONFIRM_MS);
+      return;
+    }
+    if (Date.now() - armedAt < GUARD_MS) return;
+    disarm();
+    button.disabled = true;
+    try {
+      const token = sessionToken();
+      if (!token) return show(TEXT.sessionRequired);
+      const response = await fetch('/tenant/quickbooks/disconnect',
+        {method: 'POST', headers: {Authorization: 'Bearer ' + token}, cache: 'no-store'});
+      if (response.status === 401) return show(TEXT.sessionRequired);
+      if (response.status === 403) return show(TEXT.accessDenied);
+      if (!response.ok) return show(TEXT.notConfirmed);
+      const data = await response.json();
+      if (!data || data.disconnected !== true) return show(TEXT.notConfirmed);
+      show(TEXT.done);
+      button.hidden = true;
+    } catch (e) { show(TEXT.notConfirmed); }
+    finally { button.disabled = false; }
+  });
+
+  // Show the button when the signed-in user has a tenant connection (access-check 200).
+  // The session may be written just after load, so retry a few times.
+  const reveal = async (attempt) => {
+    const token = sessionToken();
+    if (!token) {
+      if (attempt < 10) setTimeout(() => reveal(attempt + 1), 1000);
+      return;
+    }
+    try {
+      const response = await fetch('/tenant/finance/access-check',
+        {method: 'GET', headers: {Authorization: 'Bearer ' + token}, cache: 'no-store'});
+      if (response.status === 200) button.hidden = false;
+    } catch (e) { /* stay hidden */ }
+  };
+  reveal(0);
+})();
